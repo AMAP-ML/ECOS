@@ -1,0 +1,2 @@
+{"id":"toy-speed","messages":[{"role":"user","content":"A cart moves 6 meters in 2 seconds at constant speed. What is its speed?\nA. 3 m/s\nB. 12 m/s"}],"answer":"A","output_text":"Dividing 6 meters by 2 seconds gives 3 meters per second. <answer>A</answer>"}
+{"id":"toy-time","messages":[{"role":"user","content":"A toy car moves at 2 m/s for 4 seconds. How far does it travel?\nA. 2 meters\nB. 8 meters"}],"answer":"B"}

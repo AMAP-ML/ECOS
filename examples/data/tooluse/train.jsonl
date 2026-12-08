@@ -1,0 +1,1 @@
+{"prompt":"Use the double tool with the integer 3.","golden_response":["Action: double\nAction Input: {\"value\":3}"],"golden_answer":[{"Action":"double","Action_Input":"{\"value\":3}"}]}

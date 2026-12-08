@@ -1,0 +1,59 @@
+ecos:
+  qwen3-1.7b:
+    chemistry: {omega: 0.22, learning_rate: 1.0e-5, num_train_epochs: 2}
+    tooluse: {omega: 0.12, learning_rate: 1.4e-5, num_train_epochs: 3.125}
+    biology: {omega: 0.12, learning_rate: 1.6e-5, num_train_epochs: 2}
+    material: {omega: 0.10, learning_rate: 1.0e-5, num_train_epochs: 2}
+    physics: {omega: 0.05, learning_rate: 1.0e-5, num_train_epochs: 2}
+  qwen3-4b:
+    chemistry: {omega: 0.05, learning_rate: 1.0e-5, num_train_epochs: 2}
+    tooluse: {omega: 0.10, learning_rate: 9.5e-6, num_train_epochs: 3.125}
+    biology: {omega: 0.28, learning_rate: 1.0e-5, num_train_epochs: 2}
+    material: {omega: 0.22, learning_rate: 1.0e-5, num_train_epochs: 2}
+    physics: {omega: 0.10, learning_rate: 1.5e-5, num_train_epochs: 3}
+  qwen3-8b:
+    chemistry: {omega: 0.18, learning_rate: 1.0e-5, num_train_epochs: 2}
+    tooluse: {omega: 0.15, learning_rate: 9.5e-6, num_train_epochs: 3.125}
+    biology: {omega: 0.20, learning_rate: 1.0e-5, num_train_epochs: 2}
+    material: {omega: 0.09, learning_rate: 8.0e-6, num_train_epochs: 2}
+    physics: {omega: 0.10, learning_rate: 6.5e-6, num_train_epochs: 3}
+
+exopsd:
+  qwen3-1.7b:
+    chemistry: {omega: 0.05, learning_rate: 1.0e-5, num_train_epochs: 2}
+    tooluse: {omega: 0.10, learning_rate: 9.5e-6, num_train_epochs: 3.125}
+    biology: {omega: 0.05, learning_rate: 1.0e-5, num_train_epochs: 2}
+    material: {omega: 0.05, learning_rate: 1.0e-5, num_train_epochs: 2}
+    physics: {omega: 0.10, learning_rate: 6.5e-6, num_train_epochs: 3}
+  qwen3-4b:
+    chemistry: {omega: 0.30, learning_rate: 1.0e-5, num_train_epochs: 2}
+    tooluse: {omega: 0.10, learning_rate: 9.5e-6, num_train_epochs: 3.125}
+    biology: {omega: 0.05, learning_rate: 1.0e-5, num_train_epochs: 2}
+    material: {omega: 0.05, learning_rate: 1.0e-5, num_train_epochs: 2}
+    physics: {omega: 0.05, learning_rate: 1.5e-5, num_train_epochs: 3}
+  qwen3-8b:
+    chemistry: {omega: 0.05, learning_rate: 1.0e-5, num_train_epochs: 2}
+    tooluse: {omega: 0.10, learning_rate: 9.5e-6, num_train_epochs: 3.125}
+    biology: {omega: 0.05, learning_rate: 1.0e-5, num_train_epochs: 2}
+    material: {omega: 0.05, learning_rate: 1.0e-5, num_train_epochs: 2}
+    physics: {omega: 0.05, learning_rate: 6.5e-6, num_train_epochs: 3}
+
+opsd:
+  qwen3-1.7b:
+    chemistry: {learning_rate: 1.0e-5, num_train_epochs: 2}
+    tooluse: {learning_rate: 9.5e-6, num_train_epochs: 3.125}
+    biology: {learning_rate: 1.0e-5, num_train_epochs: 2}
+    material: {learning_rate: 1.0e-5, num_train_epochs: 2}
+    physics: {learning_rate: 6.5e-6, num_train_epochs: 3}
+  qwen3-4b:
+    chemistry: {learning_rate: 1.0e-5, num_train_epochs: 2}
+    tooluse: {learning_rate: 9.5e-6, num_train_epochs: 3.125}
+    biology: {learning_rate: 1.0e-5, num_train_epochs: 2}
+    material: {learning_rate: 1.0e-5, num_train_epochs: 2}
+    physics: {learning_rate: 6.5e-6, num_train_epochs: 3}
+  qwen3-8b:
+    chemistry: {learning_rate: 1.0e-5, num_train_epochs: 2}
+    tooluse: {learning_rate: 9.5e-6, num_train_epochs: 3.125}
+    biology: {learning_rate: 1.0e-5, num_train_epochs: 2}
+    material: {learning_rate: 1.0e-5, num_train_epochs: 2}
+    physics: {learning_rate: 6.5e-6, num_train_epochs: 3}
