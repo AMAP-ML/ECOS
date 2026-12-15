@@ -4,11 +4,45 @@ Chengxiang Huang<sup>1</sup>, Haopeng Zhang<sup>1</sup>, Rui Dai<sup>1</sup>, Ka
 
 <sup>1</sup> Amap Alibaba · <sup>2</sup> University of New South Wales · <sup>3</sup> CSIRO
 
-[arXiv:2612.09310](https://arxiv.org/abs/2612.09310) · [Paper PDF](paper/ECOS.pdf)
+**Accepted at AAAI 2027** · [Paper](https://arxiv.org/abs/2612.09310) · [PDF](paper/ECOS.pdf) · [Training](#training) · [Evaluation](#evaluation) · [Use ECOS in your trainer](#using-the-calibration-elsewhere)
 
-Reward extrapolation in on-policy self-distillation can cause a student model to generate short, nearly deterministic responses. ECOS estimates how training on each extrapolated target would change the entropy of the student's completions. It adjusts targets when the predicted drop in entropy exceeds a limit derived from the teacher.
+A model can learn from a version of itself that gets to see the answer key. The student tries the problem on its own. The teacher reads the student’s work and scores each possible next token.
 
-This repository provides the training and evaluation code for ECOS and the two baselines used in the paper.
+Amplifying the teacher’s preferences can help the student learn. In some runs, just a few updates were enough for the model to start repeating nearly identical short answers. **ECOS checks each training target before the update.** It estimates how much the target would reduce the entropy of a whole answer, including the effect on later choices. It adjusts the target only when the predicted drop exceeds a limit derived from the original teacher.
+
+On Qwen3-1.7B physics, the best run reached 57.5% accuracy with or without ECOS. Across five matched seeds, the lowest score rose from 25% to 45%. On Qwen3-4B chemistry, the mean barely changed and the spread grew. [See all five pairs in Table 2](https://arxiv.org/html/2612.09310v1#S5.T2).
+
+## Try calibration on CPU
+
+From the repository root, use Python 3.10 and run the following commands. No model weights are needed.
+
+```bash
+python -m pip install -e '.[check]'
+python examples/calibration_cpu.py
+```
+
+```text
+16 synthetic samples | seed 0 | sharpen 5 | omega 1
+observe | flagged 3 | changed []
+project | flagged 3 | changed [2, 6, 9]
+```
+
+Both modes flag the same three samples. `observe` returns the original targets. `project` applies the corrections to samples 2, 6 and 9 (zero-based IDs). The test uses synthetic inputs. Full training requires GPUs.
+
+<details>
+<summary>See the 16 input scores and try another batch</summary>
+
+![Inputs 2, 6 and 9 fall below their own bounds. The output dots move back to the zero line.](assets/target-calibration.png)
+
+Each bar shows the predicted change in entropy relative to that sample’s lower bound. For a second example, run `python examples/calibration_cpu.py --sharpen 3`. Sample 4 now needs an adjustment too. The argument changes the synthetic inputs. The calibration parameter ω stays at 1.
+
+[Example script](examples/calibration_cpu.py) · [Calibration code](src/ecos/entropy_flux.py)
+
+</details>
+
+## Training methods
+
+This repository includes training and evaluation code for ECOS and two baselines.
 
 | Method   | `--method` | Target used in the forward-KL loss                                   |
 |----------|------------|----------------------------------------------------------------------|
@@ -25,6 +59,7 @@ configs/
   deepspeed/zero2.json   DeepSpeed ZeRO-2 config
 data/README.md           input formats and benchmark split sizes
 examples/data/           small synthetic physics and tool-use splits
+examples/calibration_cpu.py   compare observe and project on synthetic targets
 scripts/
   train.sh               launch training on the local GPUs, then evaluate the final checkpoint
   eval.sh                evaluate a checkpoint
