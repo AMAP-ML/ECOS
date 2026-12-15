@@ -1,10 +1,12 @@
 # ECOS: Exploration-Calibrated On-Policy Self-Distillation
 
+**Accepted at AAAI 2027** · [Paper](https://arxiv.org/abs/2612.09310) · [PDF](paper/ECOS.pdf) · [Try on CPU](#try-calibration-on-cpu) · [Training](#training) · [Evaluation](#evaluation) · [Use ECOS in your trainer](#using-the-calibration-elsewhere)
+
 Chengxiang Huang<sup>1</sup>, Haopeng Zhang<sup>1</sup>, Rui Dai<sup>1</sup>, Kaikui Liu<sup>1</sup>, Xiangxiang Chu<sup>1</sup>, and Piotr Koniusz<sup>2,3</sup>
 
 <sup>1</sup> Amap Alibaba · <sup>2</sup> University of New South Wales · <sup>3</sup> CSIRO
 
-**Accepted at AAAI 2027** · [Paper](https://arxiv.org/abs/2612.09310) · [PDF](paper/ECOS.pdf) · [Training](#training) · [Evaluation](#evaluation) · [Use ECOS in your trainer](#using-the-calibration-elsewhere)
+[![Watch the 51-second ECOS paper overview. How does ECOS keep a student model exploring during self-distillation?](assets/ecos-demo.svg)](assets/ecos-overview.mp4)
 
 A model can learn from a version of itself that gets to see the answer key. The student tries the problem on its own. The teacher reads the student’s work and scores each possible next token.
 
